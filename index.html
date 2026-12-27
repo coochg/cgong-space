@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f19"><meta name="robots" content="noindex,nofollow">
+<title>CGONG.SPACE · 单车收藏馆</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css?v=5-landscape">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="dual" viewBox="0 0 24 24"><path d="M12 3v18M8.5 5H3v14h5.5m7-14H21v14h-5.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M8 10H2V4m.5 6a9 9 0 1 1 1.8 8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.75"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-8 2-2.5 2.5a4.25 4.25 0 0 0 6 6L13 17m-2-10 2.5-2.5a4.25 4.25 0 0 1 6 6L17 13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="index" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="turn" viewBox="0 0 32 24"><path d="M10 17C5 16 2 14 2 11c0-3 6-6 14-6s14 3 14 6-6 6-14 6m4-4-4 4 4 4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header id="top">
+  <a class="brand" href="?" data-route aria-label="CGONG.SPACE 回到收藏馆">
+    <svg viewBox="0 0 42 24" class="mark" aria-hidden="true"><path d="M3 20 13 4h7L10 20zm12 0L25 4h7L22 20zm12 0 7-11 5 11z"/></svg><b>CGONG<span>.SPACE</span></b>
+  </a>
+  <nav id="nav" aria-label="展厅导航"></nav>
+</header>
+<main id="museum" hidden>
+  <section class="hero" aria-labelledby="museum-title">
+    <div class="intro">
+      <div class="kicker" lang="en">Private Collection</div>
+      <h1 id="museum-title">单车收藏馆</h1>
+      <a class="browse" href="#collection">浏览馆藏<svg><use href="#down"/></svg></a>
+    </div>
+    <div id="featured" data-stage="main">
+      <div class="plinth" aria-hidden="true"><i></i></div>
+      <div class="view" tabindex="0"><img draggable="false" fetchpriority="high" alt=""></div>
+    </div>
+    <div class="feature" aria-live="polite">
+      <div class="stand"><span id="featured-number"></span><i></i><span id="featured-category"></span></div>
+      <h2><a data-route id="featured-name"></a></h2>
+      <a data-route class="open" id="featured-open">进入展位<svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="steppers" role="group" aria-label="切换主展台">
+      <button id="prev" aria-label="上一展位" title="上一展位"><svg class="back"><use href="#next"/></svg></button>
+      <button id="next-bike" aria-label="下一展位" title="下一展位"><svg><use href="#next"/></svg></button>
+    </div>
+    <div id="cue" role="status"></div>
+  </section>
+  <section id="collection" aria-labelledby="index-title">
+    <div class="index-head">
+      <h2 id="index-title">馆藏索引 <small lang="en">Collection Index</small></h2>
+      <div id="filters" role="group" aria-label="按类别筛选"></div>
+    </div>
+    <ol id="entries"></ol>
+  </section>
+  <footer><span>CGONG.SPACE</span><a href="#top">回到展台<svg class="back"><use href="#down"/></svg></a></footer>
+</main>
+
+<template id="display">
+  <section class="panel">
+    <div class="id">
+      <div class="eyebrow"><em></em><i></i><b></b><span></span></div>
+      <h1></h1>
+      <div class="spec"><s></s><span class="category"></span><span class="finish"></span></div>
+      <button class="detail"><svg><use href="#i"/></svg>单车档案</button>
+      <a class="enter" data-route><span>查看单车</span><svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="view" tabindex="0"><img alt="" draggable="false"></div>
+  </section>
+</template>
+<main id="gallery" hidden>
+  <div class="annotations" hidden></div>
+</main>
+<canvas id="studio" aria-hidden="true"></canvas>
+<div class="deck" hidden>
+<div id="status" role="status"></div>
+<div class="tools">
+<button id="orbit" aria-label="自动环绕" aria-pressed="false"><svg><use href="#play"/></svg><span>360° 环绕</span></button>
+<div id="modes" role="group" aria-label="选择观察部位"></div>
+<div id="sync"><svg><use href="#link"/></svg>双车同步</div>
+<div class="zoom"><button id="smaller" aria-label="缩小" title="缩小"><svg><use href="#minus"/></svg></button><button id="reset" aria-label="回正" title="回正"><svg><use href="#rotate"/></svg><span>回正</span></button><button id="larger" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button></div>
+</div>
+</div>
+<dialog aria-labelledby="archive"><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="story"></div></dialog>
+<script type="module" src="gallery.js"></script>
+</body></html>
