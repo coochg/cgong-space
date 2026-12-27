@@ -25,13 +25,20 @@ const viewAt = index => current.views?.[index-1];
 const isHome = () => page === 'home';
 const active = () => !failed && panels.every(p => p.classList.contains('ready'));
 
+function markExhibit() {
+  for (const entry of $('entries').querySelectorAll('.entry')) {
+    if (entry.dataset.bike === current.id) entry.setAttribute('aria-current','true');
+    else entry.removeAttribute('aria-current');
+  }
+}
 function showIndex(value) {
   category = value;
   for (const button of $('filters').children) button.setAttribute('aria-pressed',String(button.value === category));
   $('entries').replaceChildren(...filter(value).map(b => {
     const li = document.createElement('li');
-    li.innerHTML = `<a class="entry" data-route href="${single(b)}" style="--accent:${b.accent}">
+    li.innerHTML = `<a class="entry" data-route data-bike="${b.id}" href="${single(b)}" style="--accent:${b.accent}">
       <span class="number">${b.stand}</span>
+      <span class="onstage">主展台</span>
       <span class="thumb"><img src="${b.image}" width="1152" height="716" loading="lazy" alt=""></span>
       <span class="item"><span>${b.brand} <span>${b.brandCN}</span></span><strong>${b.name}</strong></span>
       <span class="attributes"><span>${b.category}</span><span><s></s>${b.finish}</span></span>
@@ -39,6 +46,7 @@ function showIndex(value) {
     </a>`;
     return li;
   }));
+  markExhibit();
 }
 function initIndex() {
   for (const name of ['',...categories]) {
@@ -88,17 +96,35 @@ function prepareHome() {
   identify(stage,current);
   $('featured-number').textContent = '展位 '+current.stand;
   $('featured-category').textContent = current.category;
+  $('featured-finish').textContent = current.finish;
+  $('featured-finish').parentElement.style.setProperty('--accent', current.accent);
   $('featured-name').textContent = label(current);
   $('featured-name').href = $('featured-open').href = single(current);
   $('featured-open').setAttribute('aria-label','进入展位 '+current.stand+' '+label(current));
   document.querySelector('.steppers').hidden = collection.length < 2;
-  if (!$('filters').childElementCount) initIndex();
+  if (!$('filters').childElementCount) {
+    initIndex();
+    $('progress').replaceChildren(...collection.slice(0,5).map(() => document.createElement('i')));
+  } else markExhibit();
+  // 只显示当前展位附近的五段，缩短仍有后续展位的一端。
+  const ticks = Array.from($('progress').children);
+  const index = collection.indexOf(current);
+  const start = clamp(index - Math.floor(ticks.length/2),0,collection.length - ticks.length);
+  ticks.forEach((tick,i) => {
+    const position = start + i;
+    tick.dataset.stand = collection[position].stand;
+    tick.classList.toggle('lit',position === index);
+    tick.classList.toggle('continued',
+      (i === 0 && start > 0) || (i === ticks.length-1 && position < collection.length-1));
+  });
   return [stage];
 }
 function archive(b) {
   spin(false);
-  $('story').innerHTML = `<div class="eyebrow">${b.stand}　/　${b.brand} ${b.brandCN}</div>
-    <h2 id="archive">${b.name}</h2><strong>${b.category} · ${b.finish}</strong>
+  $('story').style.setProperty('--accent',b.accent);
+  $('story').innerHTML = `<div class="eyebrow">展位 ${b.stand}<i></i>${b.brand} ${b.brandCN}</div>
+    <div class="plate"><img src="${b.image}" alt=""></div>
+    <h2 id="archive">${b.name}</h2><strong><s></s>${b.category} · ${b.finish}</strong>
     <p>${b.story}</p><aside>三维模型参考实车照片制作。比例、背面和遮挡处为示意。</aside>`;
   dialog.showModal();
 }
@@ -269,6 +295,7 @@ const observer = new ResizeObserver(draw);
 async function show(url) {
   const version = ++token;
   const route = fromURL(url);
+  const switching = isHome() && route.page === 'home' && current !== route.bikes[0];
   loaded = false;
   interrupt();
   if (dialog.open) dialog.close();
@@ -289,7 +316,7 @@ async function show(url) {
   gallery.replaceChildren(pins);
   stage.classList.remove('ready');
   navigation();
-  document.title = (isHome() ? '单车收藏馆' : page === 'compare' ? '双车对比' : label(current))+' · CGONG.SPACE';
+  document.title = 'CGONG.SPACE';
   panels = isHome() ? prepareHome() : bikes.map(buildPanel);
   const host = isHome() ? stage : gallery;
   host.append(canvas);
@@ -304,6 +331,12 @@ async function show(url) {
   }));
   look(route.mode,false,false);
   hints();
+  // 同步淡入静态图和画布。加载快慢都不改变展位、灯光和操作区的位置。
+  if (switching && !reduce.matches) {
+    for (const el of [stage.querySelector('.view'),canvas,$('featured-name')]) {
+      el.animate?.([{opacity:.16},{opacity:1}],{duration:240,easing:'ease-out'});
+    }
+  }
   try {
     if (!window.WebGL2RenderingContext) return fallback();
     initializing ??= import('./engine.js').then(m => m.create(canvas,fallback));

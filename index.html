@@ -1,9 +1,17 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080f19"><meta name="robots" content="noindex,nofollow">
-<title>CGONG.SPACE · 单车收藏馆</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css?v=5-landscape">
+<meta name="theme-color" content="#070e18"><meta name="robots" content="noindex,nofollow">
+<title>CGONG.SPACE</title>
+<meta name="application-name" content="CGONG.SPACE">
+<meta name="apple-mobile-web-app-title" content="CGONG.SPACE">
+<meta property="og:site_name" content="CGONG.SPACE">
+<meta property="og:title" content="CGONG.SPACE">
+<link rel="icon" href="./favicon.ico?v=6.2" sizes="16x16 32x32 48x48" type="image/x-icon">
+<link rel="icon" href="./favicon-32x32.png?v=6.2" sizes="32x32" type="image/png">
+<link rel="icon" href="./favicon.svg?v=6.2" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=6.2" sizes="180x180">
+<link rel="stylesheet" href="./studio.css?v=6.3">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,36 +32,67 @@
 <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 <header id="top">
-  <a class="brand" href="?" data-route aria-label="CGONG.SPACE 回到收藏馆">
-    <svg viewBox="0 0 42 24" class="mark" aria-hidden="true"><path d="M3 20 13 4h7L10 20zm12 0L25 4h7L22 20zm12 0 7-11 5 11z"/></svg><b>CGONG<span>.SPACE</span></b>
+  <a class="brand" href="?" data-route aria-label="CGONG.SPACE">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#a4dfff" d="M91.35 29.84 A46 46 0 0 0 4.09 52.81 L28.22 46.94 A22 22 0 0 1 65.56 34.44 Z M95.16 58.78 A46 46 0 0 1 5.80 62.68 L66 48.6 L36.16 67.10 A22 22 0 0 0 67.80 62.93 Z"/></svg><b>CGONG<span>.SPACE</span></b>
   </a>
   <nav id="nav" aria-label="展厅导航"></nav>
 </header>
 <main id="museum" hidden>
   <section class="hero" aria-labelledby="museum-title">
     <div class="intro">
-      <div class="kicker" lang="en">Private Collection</div>
+      <div class="kicker" aria-hidden="true"></div>
       <h1 id="museum-title">单车收藏馆</h1>
-      <a class="browse" href="#collection">浏览馆藏<svg><use href="#down"/></svg></a>
     </div>
     <div id="featured" data-stage="main">
-      <div class="plinth" aria-hidden="true"><i></i></div>
+      <svg class="canopy" aria-hidden="true" viewBox="0 0 1000 640" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="lamp">
+            <stop stop-color="#6ebcff" stop-opacity="0"/>
+            <stop offset=".16" stop-color="#86caff" stop-opacity=".36"/>
+            <stop offset=".42" stop-color="#d5f2ff" stop-opacity=".92"/>
+            <stop offset=".63" stop-color="#c8eeff" stop-opacity=".84"/>
+            <stop offset=".86" stop-color="#8acbff" stop-opacity=".33"/>
+            <stop offset="1" stop-color="#6ebcff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="wash" x2="0" y2="1">
+            <stop stop-color="#94cfff" stop-opacity=".17"/>
+            <stop offset=".22" stop-color="#7db5e5" stop-opacity=".06"/>
+            <stop offset=".81" stop-color="#649acb" stop-opacity="0"/>
+          </linearGradient>
+          <path id="arc" d="M-89 312C-89 71 200-27 500-27S1089 71 1089 312"/>
+        </defs>
+        <use href="#arc" stroke="none" fill="url(#wash)"/>
+        <path d="M-57 247V487M78 95V487M257 9V487M743 9V487M922 95V487M1057 247V487" stroke="#92ccfe" opacity=".085" stroke-width="1"/>
+        <g stroke="url(#lamp)">
+          <use href="#arc" stroke-width="16" opacity=".055"/>
+          <use href="#arc" stroke-width="6.5" opacity=".15"/>
+          <use href="#arc" stroke-width="2.6" class="tube"/>
+        </g>
+      </svg>
+      <div class="plinth" aria-hidden="true">
+        <i></i>
+        <svg viewBox="0 0 1600 320" preserveAspectRatio="none">
+          <path d="M0 2H1600M0 67H1600M0 179H1600M20 300 515 2M1580 300 1085 2" />
+        </svg>
+      </div>
       <div class="view" tabindex="0"><img draggable="false" fetchpriority="high" alt=""></div>
     </div>
     <div class="feature" aria-live="polite">
-      <div class="stand"><span id="featured-number"></span><i></i><span id="featured-category"></span></div>
+      <div class="stand"><span id="featured-number"></span><i></i><span id="featured-category"></span><s aria-hidden="true"></s><span id="featured-finish"></span></div>
       <h2><a data-route id="featured-name"></a></h2>
       <a data-route class="open" id="featured-open">进入展位<svg><use href="#arrow"/></svg></a>
     </div>
+    <a class="browse" href="#collection">浏览馆藏<svg><use href="#down"/></svg></a>
     <div class="steppers" role="group" aria-label="切换主展台">
       <button id="prev" aria-label="上一展位" title="上一展位"><svg class="back"><use href="#next"/></svg></button>
+      <span id="progress" aria-hidden="true"></span>
       <button id="next-bike" aria-label="下一展位" title="下一展位"><svg><use href="#next"/></svg></button>
     </div>
     <div id="cue" role="status"></div>
   </section>
   <section id="collection" aria-labelledby="index-title">
     <div class="index-head">
-      <h2 id="index-title">馆藏索引 <small lang="en">Collection Index</small></h2>
+      <h2 id="index-title">馆藏索引</h2>
       <div id="filters" role="group" aria-label="按类别筛选"></div>
     </div>
     <ol id="entries"></ol>
@@ -87,5 +126,5 @@
 </div>
 </div>
 <dialog aria-labelledby="archive"><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="story"></div></dialog>
-<script type="module" src="gallery.js"></script>
+<script type="module" src="./gallery.js?v=6.3"></script>
 </body></html>
