@@ -42,7 +42,7 @@ function showIndex(value) {
       <span class="thumb"><img src="${b.image}" width="1152" height="716" loading="lazy" alt=""></span>
       <span class="item"><span>${b.brand} <span>${b.brandCN}</span></span><strong>${b.name}</strong></span>
       <span class="attributes"><span>${b.category}</span><span><s></s>${b.finish}</span></span>
-      <span class="visit"><span>进入展位</span>${icon('arrow')}</span>
+      <span class="visit">${icon('arrow')}</span>
     </a>`;
     return li;
   }));
@@ -70,7 +70,7 @@ function selector(b, title, choose) {
 function navigation() {
   const nav = $('nav');
   if (isHome()) {
-    nav.innerHTML = '<a class="here" href="#top">主展台</a><a href="#collection">'+icon('index')+'馆藏索引</a>';
+    nav.innerHTML = '<a class="here" aria-current="page" href="#top">主展台</a><a href="#collection">'+icon('index')+'馆藏索引</a>';
     return;
   }
   nav.innerHTML = '<a data-route class="return" href="'+home(current)+'">'+icon('next','back')+'回馆</a>';
@@ -98,7 +98,9 @@ function prepareHome() {
   $('featured-category').textContent = current.category;
   $('featured-finish').textContent = current.finish;
   $('featured-finish').parentElement.style.setProperty('--accent', current.accent);
-  $('featured-name').textContent = label(current);
+  $('featured-brand').textContent = current.brand;
+  $('featured-model').textContent = current.name;
+  $('featured-name').setAttribute('aria-label',label(current));
   $('featured-name').href = $('featured-open').href = single(current);
   $('featured-open').setAttribute('aria-label','进入展位 '+current.stand+' '+label(current));
   document.querySelector('.steppers').hidden = collection.length < 2;

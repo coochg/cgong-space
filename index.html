@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070e18"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#090d12"><meta name="robots" content="noindex,nofollow">
 <title>CGONG.SPACE</title>
 <meta name="application-name" content="CGONG.SPACE">
 <meta name="apple-mobile-web-app-title" content="CGONG.SPACE">
@@ -11,7 +11,7 @@
 <link rel="icon" href="./favicon-32x32.png?v=6.2" sizes="32x32" type="image/png">
 <link rel="icon" href="./favicon.svg?v=6.2" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=6.2" sizes="180x180">
-<link rel="stylesheet" href="./studio.css?v=6.3">
+<link rel="stylesheet" href="./studio.css?v=6.4.3">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,53 +40,38 @@
 <main id="museum" hidden>
   <section class="hero" aria-labelledby="museum-title">
     <div class="intro">
-      <div class="kicker" aria-hidden="true"></div>
       <h1 id="museum-title">单车收藏馆</h1>
+      <span id="featured-number"></span>
     </div>
     <div id="featured" data-stage="main">
-      <svg class="canopy" aria-hidden="true" viewBox="0 0 1000 640" preserveAspectRatio="none">
+      <svg class="canopy" aria-hidden="true" viewBox="0 0 1000 180" preserveAspectRatio="none">
         <defs>
           <linearGradient id="lamp">
-            <stop stop-color="#6ebcff" stop-opacity="0"/>
-            <stop offset=".16" stop-color="#86caff" stop-opacity=".36"/>
-            <stop offset=".42" stop-color="#d5f2ff" stop-opacity=".92"/>
-            <stop offset=".63" stop-color="#c8eeff" stop-opacity=".84"/>
-            <stop offset=".86" stop-color="#8acbff" stop-opacity=".33"/>
-            <stop offset="1" stop-color="#6ebcff" stop-opacity="0"/>
+            <stop stop-color="#9ed6ff" stop-opacity="0"/>
+            <stop offset=".13" stop-color="#aedcff" stop-opacity=".22"/>
+            <stop offset=".32" stop-color="#d0eaff" stop-opacity=".68"/>
+            <stop offset=".5" stop-color="#f0faff" stop-opacity=".96"/>
+            <stop offset=".68" stop-color="#d0eaff" stop-opacity=".68"/>
+            <stop offset=".87" stop-color="#aedcff" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#9ed6ff" stop-opacity="0"/>
           </linearGradient>
-          <linearGradient id="wash" x2="0" y2="1">
-            <stop stop-color="#94cfff" stop-opacity=".17"/>
-            <stop offset=".22" stop-color="#7db5e5" stop-opacity=".06"/>
-            <stop offset=".81" stop-color="#649acb" stop-opacity="0"/>
-          </linearGradient>
-          <path id="arc" d="M-89 312C-89 71 200-27 500-27S1089 71 1089 312"/>
         </defs>
-        <use href="#arc" stroke="none" fill="url(#wash)"/>
-        <path d="M-57 247V487M78 95V487M257 9V487M743 9V487M922 95V487M1057 247V487" stroke="#92ccfe" opacity=".085" stroke-width="1"/>
-        <g stroke="url(#lamp)">
-          <use href="#arc" stroke-width="16" opacity=".055"/>
-          <use href="#arc" stroke-width="6.5" opacity=".15"/>
-          <use href="#arc" stroke-width="2.6" class="tube"/>
-        </g>
+        <path d="M0 164 C97 68 268 18 500 18 S903 68 1000 164"
+              stroke="url(#lamp)" vector-effect="non-scaling-stroke"/>
       </svg>
-      <div class="plinth" aria-hidden="true">
-        <i></i>
-        <svg viewBox="0 0 1600 320" preserveAspectRatio="none">
-          <path d="M0 2H1600M0 67H1600M0 179H1600M20 300 515 2M1580 300 1085 2" />
-        </svg>
-      </div>
       <div class="view" tabindex="0"><img draggable="false" fetchpriority="high" alt=""></div>
     </div>
-    <div class="feature" aria-live="polite">
-      <div class="stand"><span id="featured-number"></span><i></i><span id="featured-category"></span><s aria-hidden="true"></s><span id="featured-finish"></span></div>
-      <h2><a data-route id="featured-name"></a></h2>
-      <a data-route class="open" id="featured-open">进入展位<svg><use href="#arrow"/></svg></a>
+    <div class="feature" aria-live="polite" aria-atomic="true">
+      <h2><a data-route id="featured-name"><span id="featured-brand"></span> <span id="featured-model"></span></a></h2>
+      <div class="stand"><span id="featured-category"></span><s aria-hidden="true"></s><span id="featured-finish"></span></div>
     </div>
-    <a class="browse" href="#collection">浏览馆藏<svg><use href="#down"/></svg></a>
-    <div class="steppers" role="group" aria-label="切换主展台">
-      <button id="prev" aria-label="上一展位" title="上一展位"><svg class="back"><use href="#next"/></svg></button>
-      <span id="progress" aria-hidden="true"></span>
-      <button id="next-bike" aria-label="下一展位" title="下一展位"><svg><use href="#next"/></svg></button>
+    <div class="actions">
+      <a data-route class="open" id="featured-open">进入展位<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="steppers" role="group" aria-label="切换主展台">
+        <button id="prev" aria-label="上一展位" title="上一展位"><svg class="back"><use href="#next"/></svg></button>
+        <span id="progress" aria-hidden="true"></span>
+        <button id="next-bike" aria-label="下一展位" title="下一展位"><svg><use href="#next"/></svg></button>
+      </div>
     </div>
     <div id="cue" role="status"></div>
   </section>
@@ -105,7 +90,7 @@
     <div class="id">
       <div class="eyebrow"><em></em><i></i><b></b><span></span></div>
       <h1></h1>
-      <div class="spec"><s></s><span class="category"></span><span class="finish"></span></div>
+      <div class="spec"><span class="category"></span><s aria-hidden="true"></s><span class="finish"></span></div>
       <button class="detail"><svg><use href="#i"/></svg>单车档案</button>
       <a class="enter" data-route><span>查看单车</span><svg><use href="#arrow"/></svg></a>
     </div>
@@ -126,5 +111,5 @@
 </div>
 </div>
 <dialog aria-labelledby="archive"><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="story"></div></dialog>
-<script type="module" src="./gallery.js?v=6.3"></script>
+<script type="module" src="./gallery.js?v=6.4"></script>
 </body></html>
